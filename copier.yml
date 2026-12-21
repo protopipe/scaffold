@@ -6,8 +6,6 @@ _exclude:
   - "**/target"
   - "**/__pycache__"
   - copier.yml
-  - README.md
-  - compose.yaml
   - tooling/verify-generated.sh
   - scaffold
   - tooling/requirements.txt
