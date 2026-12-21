@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as folder:
     target = Path(folder) / "hello-protopipe"
     run("copier", "copy", "--defaults", "--data=project_name=true", "--vcs-ref=HEAD", str(source), str(target))
     assert (target / ".copier-answers.yml").exists()
-    assert "true" in (target / ".env").read_text()
+    assert 'name: "true"' in (target / "compose.yaml").read_text()
     assert not (target / "scaffold").exists()
     assert not (target / "tooling/verify-generated.sh").exists()
     import json
@@ -27,6 +27,12 @@ with tempfile.TemporaryDirectory() as folder:
     (target / "product-notes.md").write_text("Product-owned content.\n")
     run("git", "add", ".", cwd=target)
     run("git", "commit", "-qm", "Generated project", cwd=target)
+    clone = Path(folder) / "fresh-clone"
+    run("git", "clone", "--quiet", str(target), str(clone))
+    cloned = subprocess.check_output(
+        ["docker", "compose", "-f", "compose.yaml", "--profile", "ci", "config", "--format", "json"],
+        cwd=clone, text=True)
+    assert json.loads(cloned)["name"] == "true"
     run("copier", "update", "--defaults", "--vcs-ref=HEAD", cwd=target)
     assert (target / "product-notes.md").read_text() == "Product-owned content.\n"
     run("docker", "compose", "--profile", "ci", "config", "--quiet", cwd=target)

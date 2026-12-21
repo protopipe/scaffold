@@ -1,4 +1,4 @@
-name: ${COMPOSE_PROJECT_NAME:-protopipe-scaffold}
+name: protopipe-scaffold
 
 x-rust-env: &rust-env
   RUST_LOG: info
