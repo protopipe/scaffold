@@ -1,0 +1,17 @@
+_min_copier_version: "9.4.1"
+_templates_suffix: ".jinja"
+_exclude:
+  - .git
+  - .venv
+  - "**/target"
+  - "**/__pycache__"
+  - copier.yml
+  - scaffold
+  - tooling/requirements.txt
+  - tooling/test-generation.py
+  - .github/workflows/scaffold-validation.yml
+project_name:
+  type: str
+  help: Lowercase Compose project identifier
+  default: hello-protopipe
+  validator: "{% if not (project_name | regex_search('^[a-z][a-z0-9-]*$')) %}Use lowercase letters, digits and hyphens, starting with a letter.{% endif %}"

@@ -3,11 +3,13 @@ import { sleep } from "k6";
 import { check } from "k6";
 
 export const options = {
-  vus: 2,
-  duration: "10s",
+  vus: 5,
+  duration: "30s",
   thresholds: {
-    "http_req_failed{phase:main}": ["rate<0.01"],
-    "http_req_duration{phase:main}": ["p(95)<500"],
+    checks: ["rate==1"],
+    "http_reqs{phase:main}": ["count>0"],
+    "http_req_failed{phase:main}": ["rate==0"],
+    "http_req_duration{phase:main}": ["p(95)<100"],
   },
 };
 

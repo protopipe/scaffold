@@ -1,0 +1,6 @@
+# Preferred models. Select available equivalents and report substitutions.
+coordinator: astra
+discovery: luna
+implementation: luna
+documentation: luna
+review: sol

@@ -1,0 +1,22 @@
+name: Generated project verification
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install generator and runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+          python3 -m pip install -r tooling/requirements.txt podman-compose==1.5.0
+      - name: Test generation and repeat update
+        run: python3 tooling/test-generation.py
+      - name: Verify generated walking skeleton
+        run: tooling/verify-generated.sh
