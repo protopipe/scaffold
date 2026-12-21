@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as folder:
     target = Path(folder) / "hello-protopipe"
     run("copier", "copy", "--defaults", "--vcs-ref=HEAD", str(source), str(target))
     assert (target / ".copier-answers.yml").exists()
-    assert "hello-protopipe" in (target / "compose.override.yaml").read_text()
+    assert "hello-protopipe" in (target / ".env").read_text()
     assert not (target / "scaffold").exists()
     assert (target / "skills/grill-session/SKILL.md").exists()
     run("git", "init", cwd=target)
