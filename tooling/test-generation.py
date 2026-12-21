@@ -14,6 +14,7 @@ with tempfile.TemporaryDirectory() as folder:
     assert (target / ".copier-answers.yml").exists()
     assert 'name: "true"' in (target / "compose.yaml").read_text()
     assert not (target / "scaffold").exists()
+    assert "Generated from Protopipe Scaffold" in (target / "README.md").read_text()
     assert not (target / "tooling/verify-generated.sh").exists()
     import json
     config = subprocess.check_output(
