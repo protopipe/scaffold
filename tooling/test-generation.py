@@ -10,10 +10,16 @@ def run(*args, cwd=None):
 
 with tempfile.TemporaryDirectory() as folder:
     target = Path(folder) / "hello-protopipe"
-    run("copier", "copy", "--defaults", "--vcs-ref=HEAD", str(source), str(target))
+    run("copier", "copy", "--defaults", "--data=project_name=true", "--vcs-ref=HEAD", str(source), str(target))
     assert (target / ".copier-answers.yml").exists()
-    assert "hello-protopipe" in (target / ".env").read_text()
+    assert "true" in (target / ".env").read_text()
     assert not (target / "scaffold").exists()
+    assert not (target / "tooling/verify-generated.sh").exists()
+    import json
+    config = subprocess.check_output(
+        ["docker", "compose", "-f", "compose.yaml", "--profile", "ci", "config", "--format", "json"],
+        cwd=target, text=True)
+    assert json.loads(config)["name"] == "true"
     assert (target / "skills/grill-session/SKILL.md").exists()
     run("git", "init", cwd=target)
     run("git", "config", "user.email", "test@example.invalid", cwd=target)
