@@ -16,6 +16,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y podman
           python3 -m pip install -r tooling/requirements.txt podman-compose==1.5.0
+      - name: Validate feature format
+        run: |
+          python3 skills/grill-session/check_feature.py tests/bdd/features/rust-example.feature
+          python3 -B -m unittest discover -s skills/grill-session
       - name: Test generation and repeat update
         run: python3 tooling/test-generation.py
       - name: Verify generated walking skeleton
