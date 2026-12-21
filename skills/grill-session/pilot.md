@@ -1,6 +1,6 @@
 # Try a Grill Session
 
-Ask the coordinator to “Run a discovery-only Grill Session for service readiness. Stop before editing files.” The target feature file is `tests/bdd/features/rust-example.feature`. Use the current page rules as evidence. Each of the three agents should ask independently. Give one example as an answer. Check that the coordinator proposes its rule, requests missing examples and waits for answers. Resume with the recorded answers. A dry run ends with proposed Gherkin in chat.
+Ask the coordinator to “Run a discovery-only Grill Session for service readiness. Stop before editing files.” The target feature file is `tests/bdd/features/rust-example.feature`. Use the current service rules as evidence. Each of the three agents should ask independently. Give one example as an answer. Check that the coordinator proposes its rule, requests missing examples and waits for answers. Resume with the recorded answers. A dry run ends with proposed Gherkin in chat.
 
 ## Sample exchange
 

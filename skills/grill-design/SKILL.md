@@ -21,7 +21,7 @@ Use this skill after Product, Development, and Testing have completed the Three 
 For proxy page rendering, agree that the first response chunk must arrive within 300 ms at 50 concurrent requests. Document the streaming boundary and timeout behavior in the relevant runtime and quality chapters. Plan a 5-minute load run against a fixed 1 KiB-chunk upstream, record time-to-first-byte p50/p95 and error rate, and pass only if p95 is at most 300 ms with errors below 0.1%. Review these numbers and the workload with all three roles before implementation.
 
 The numbers above are illustrative. Agree on targets before implementation.
-Record them in `doc/arc42/10-quality-requirements.md`. Link the affected
+Create `doc/arc42/10-quality-requirements.md` when absent and record them there. Link the affected
 building blocks or runtime flow in chapters 05 or 06. Mark planned behavior
 as proposed until verified. Specify separate checks for criteria that load
 tests cannot establish, such as privacy or deterministic output.
