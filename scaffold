@@ -1,0 +1,17 @@
+#!/bin/sh
+# Run from the scaffold checkout. Destination must be new.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+case "${1:-}" in
+  create) shift ;;
+  *) echo "Usage: ./scaffold create DESTINATION [Copier options]" >&2; exit 2 ;;
+esac
+[ "$#" -ge 1 ] || { echo "Destination required" >&2; exit 2; }
+destination=$1
+shift
+[ ! -e "$destination" ] || { echo "Destination already exists: $destination" >&2; exit 1; }
+if command -v copier >/dev/null 2>&1; then
+  exec copier copy "$root" "$destination" "$@"
+fi
+echo "Install tooling/requirements.txt in a Python virtual environment, then retry." >&2
+exit 1

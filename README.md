@@ -48,3 +48,28 @@ tests/load/             k6 load tests
 The scaffold starts with Rust as an example service technology, WireMock for deterministic HTTP dependency simulation, Cucumber for blackbox acceptance tests, k6 for load feedback, MkDocs for documentation, and PlantUML for diagrams.
 
 All project-specific technology decisions are captured as ADRs in `doc/adr`.
+
+## Generate a product
+
+Install Python 3 and the pinned generator in a virtual environment.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r tooling/requirements.txt
+./scaffold create ../hello-protopipe --defaults
+cd ../hello-protopipe
+podman-compose --profile dev up --build
+```
+
+The destination must be new. Set `--data project_name=proto-catalog` to select
+a lowercase Compose project identity. The initial service remains named
+rust-example so its working tests stay reusable. Rename product services
+as a separate product change.
+
+For repeatable generation use a tagged scaffold release. Generated projects
+record their source in .copier-answers.yml. Commit generated content before
+running `copier update`. Review the resulting diff and conflicts, then run
+BDD and load profiles. Existing repositories need a reviewed initial migration.
+
+The Grill Session workflow starts at skills/grill-session/SKILL.md.

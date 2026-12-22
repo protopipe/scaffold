@@ -69,13 +69,22 @@ impl ApiWorld {
 
 #[given(expr = "WireMock returns {string} for {string}")]
 async fn wiremock_returns(world: &mut ApiWorld, message: String, path: String) {
+    wiremock_returns_status(world, message, path, 200).await;
+}
+
+#[given(expr = "WireMock returns status {int} for {string}")]
+async fn wiremock_returns_status_step(world: &mut ApiWorld, status: u16, path: String) {
+    wiremock_returns_status(world, String::new(), path, status).await;
+}
+
+async fn wiremock_returns_status(world: &mut ApiWorld, message: String, path: String, status: u16) {
     let mapping = json!({
         "request": {
             "method": "GET",
             "urlPath": path
         },
         "response": {
-            "status": 200,
+            "status": status,
             "headers": {
                 "Content-Type": "application/json"
             },
@@ -166,6 +175,6 @@ async fn main() {
                 .boxed_local()
             },
         )
-        .run(features)
+        .run_and_exit(features)
         .await;
 }

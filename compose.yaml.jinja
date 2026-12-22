@@ -1,0 +1,3 @@
+{% filter replace('name: protopipe-scaffold', 'name: ' ~ (project_name | to_json)) %}
+{% include 'compose.yaml' %}
+{% endfilter %}

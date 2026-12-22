@@ -30,7 +30,10 @@ async fn health() -> impl Responder {
 
 #[get("/ready")]
 async fn ready(state: web::Data<AppState>) -> actix_web::Result<impl Responder> {
-    let upstream = fetch_upstream_message(&state).await?;
+    let upstream = match fetch_upstream_message(&state).await {
+        Ok(upstream) => upstream,
+        Err(_) => return Ok(HttpResponse::ServiceUnavailable().json(serde_json::json!({"status": "not ready"}))),
+    };
 
     Ok(HttpResponse::Ok().json(serde_json::json!({
         "status": "ready",
@@ -76,7 +79,10 @@ async fn main() -> std::io::Result<()> {
 
     let state = AppState {
         upstream_base_url,
-        client: reqwest::Client::new(),
+        client: reqwest::Client::builder()
+            .timeout(std::time::Duration::from_secs(2))
+            .build()
+            .expect("build upstream HTTP client"),
     };
 
     log::info!("starting rust-example on {bind_addr}");

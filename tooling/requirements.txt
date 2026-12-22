@@ -1,0 +1,2 @@
+copier==9.4.1
+gherkin-official==32.2.0
