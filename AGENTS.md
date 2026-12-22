@@ -8,3 +8,7 @@ English with the user. Delegate small tasks to implementation agents and use
 an independent reviewer. Current model roles are described in agents/roles.yaml.
 
 Follow agents/communication.md for task complexity, language and context size.
+
+The coordinator uses the model selected by the user at session start.
+Do not automatically promote coordination to Astra. Preserve that selection
+unless the user explicitly requests a change. See agents/roles.yaml.

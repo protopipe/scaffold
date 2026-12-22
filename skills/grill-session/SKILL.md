@@ -5,7 +5,7 @@ description: Coordinate a Grill Session for one new or existing Gherkin feature,
 
 # Grill Session
 
-Astra coordinates. Speak concise aviation English. State the action, result and any open decision. Use natural English for all repository and PR content. Use terse English only for unambiguous internal tasks.
+The user-selected session model coordinates. Speak concise aviation English. State the action, result and any open decision. Use natural English for all repository and PR content. Use terse English only for unambiguous internal tasks.
 
 ## Start or resume
 
@@ -15,7 +15,7 @@ Astra coordinates. Speak concise aviation English. State the action, result and 
 
 ## Run in order
 
-- **Discovery.** Follow [Three Amigos](../three-amigos/SKILL.md). Launch three separate Luna agents with minimal context. Keep each role through the rounds. Astra groups questions for the user. Stop at open questions. Write or update the target file when all answers agree. Preserve existing coverage. Run the [format check](pilot.md) on the target. Resolve gaps with the Amigos before design.
+- **Discovery.** Follow [Three Amigos](../three-amigos/SKILL.md). Launch three separate Luna agents with minimal context. Keep each role through the rounds. The coordinator groups questions for the user. Stop at open questions. Write or update the target file when all answers agree. Preserve existing coverage. Run the [format check](pilot.md) on the target. Resolve gaps with the Amigos before design.
 - **Design.** Follow [Grill Design](../grill-design/SKILL.md). Agree on measurable criteria and update arc42 on this branch before code. Return new behavior questions to discovery.
 - **Delivery.** Follow [Grill Delivery](../grill-delivery/SKILL.md). Assign Luna one example or refactoring at a time. Use Sol for independent review. Require real review and measurement evidence. Report a missing capability explicitly and keep its step open.
 - **Publish.** Verify `git diff --name-status "$BASE_SHA"...HEAD -- '*.feature'` lists only the intended file. Check for uncommitted work. After all checks pass, push the branch and create one English PR with `gh pr create --base "${BASE_REF#origin/}"` (for an `origin/*` ref) when authorized. Include story, rules covered, design links, challenges and solutions, review outcome, test commands, measured results against targets and residual risks. Verify and return the PR URL. Leave merging to the maintainer.

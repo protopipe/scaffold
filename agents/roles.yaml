@@ -1,5 +1,7 @@
 # Preferred models. Select available equivalents and report substitutions.
-coordinator: astra
+# Inherit the model selected by the user at session start.
+# Do not switch the coordinator model unless the user requests it.
+coordinator: inherit-session-model
 discovery: luna
 implementation: luna
 documentation: luna
