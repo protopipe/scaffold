@@ -22,6 +22,8 @@ Astra coordinates. Speak concise aviation English. State the action, result and 
 
 ## Delegate
 
+Follow agents/communication.md. Select language by task ambiguity and complexity.
+
 Select available Luna and Sol models by family. Give each agent only the required paths, evidence and a single task. Avoid concurrent writes to the same file.
 
 > Luna. Test the first example. Edit only the step definitions. Run the focused test. Report the failing assertion and command. Stop before production changes.
